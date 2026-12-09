@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\PasswordResetController;
+use App\Http\Controllers\Api\V1\ResendVerificationController;
+use App\Http\Controllers\Api\V1\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', fn () => response()->json(['status' => 'ok']));
@@ -14,5 +17,18 @@ Route::prefix('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::post('logout-all', [AuthController::class, 'logoutAll']);
         Route::get('me', [AuthController::class, 'me']);
+    });
+
+    Route::post('forgot-password', [PasswordResetController::class, 'forgot'])->middleware('throttle:auth');
+    Route::post('reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:auth');
+
+    Route::get('email/verify/{id}/{hash}', VerifyEmailController::class)
+        ->whereNumber('id')
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+
+    Route::middleware('auth:sanctum')->group(function () {
+        // ... logout, logout-all, me giữ nguyên ...
+        Route::post('email/resend', ResendVerificationController::class)->middleware('throttle:6,1');
     });
 });

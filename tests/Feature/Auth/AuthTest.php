@@ -2,14 +2,6 @@
 
 use App\Models\User;
 
-function tokensFor(User $user, string $password = 'Password123'): array
-{
-    return test()->postJson('/api/v1/auth/login', [
-        'email' => $user->email,
-        'password' => $password,
-    ])->json('tokens');
-}
-
 it('registers a customer and returns tokens', function () {
     $response = $this->postJson('/api/v1/auth/register', [
         'name' => 'An', 'email' => 'An@Example.com', 'password' => 'Password123',

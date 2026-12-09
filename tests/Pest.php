@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -47,4 +48,12 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+function tokensFor(User $user, string $password = 'Password123'): array
+{
+    return test()->postJson('/api/v1/auth/login', [
+        'email' => $user->email,
+        'password' => $password,
+    ])->json('tokens');
 }
