@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\PasswordResetController;
 use App\Http\Controllers\Api\V1\ResendVerificationController;
+use App\Http\Controllers\Api\V1\SocialAuthController;
 use App\Http\Controllers\Api\V1\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,4 +32,14 @@ Route::prefix('auth')->group(function () {
         // ... logout, logout-all, me giữ nguyên ...
         Route::post('email/resend', ResendVerificationController::class)->middleware('throttle:6,1');
     });
+
+    Route::get('{provider}/redirect', [SocialAuthController::class, 'redirect'])
+        ->whereIn('provider', ['google', 'facebook'])
+        ->middleware('throttle:auth');
+
+    Route::get('{provider}/callback', [SocialAuthController::class, 'callback'])
+        ->whereIn('provider', ['google', 'facebook'])
+        ->middleware('throttle:auth');
+
+    Route::post('social/exchange', [SocialAuthController::class, 'exchange'])->middleware('throttle:auth');
 });
