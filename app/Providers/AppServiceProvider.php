@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -39,5 +40,11 @@ class AppServiceProvider extends ServiceProvider
             'token' => $token,
             'email' => $user->getEmailForPasswordReset(),
         ]));
+
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)
+            ->by($request->user()?->id ?: $request->ip()));
+
+        // Ném lỗi khi lazy-load quan hệ trong collection (phát hiện N+1 ngay lúc dev/test)
+        Model::preventLazyLoading(! app()->isProduction());
     }
 }

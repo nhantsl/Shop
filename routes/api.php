@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CatalogController;
 use App\Http\Controllers\Api\V1\PasswordResetController;
+use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ResendVerificationController;
 use App\Http\Controllers\Api\V1\SocialAuthController;
 use App\Http\Controllers\Api\V1\VerifyEmailController;
@@ -43,3 +45,7 @@ Route::prefix('auth')->group(function () {
 
     Route::post('social/exchange', [SocialAuthController::class, 'exchange'])->middleware('throttle:auth');
 });
+
+Route::get('products', [ProductController::class, 'index']);
+Route::get('products/{slug}', [ProductController::class, 'show']);
+Route::get('catalog/filters', [CatalogController::class, 'filters']);
