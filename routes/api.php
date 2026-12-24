@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ResendVerificationController;
 use App\Http\Controllers\Api\V1\SocialAuthController;
 use App\Http\Controllers\Api\V1\VerifyEmailController;
+use App\Http\Controllers\Api\V1\CartController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', fn () => response()->json(['status' => 'ok']));
@@ -49,3 +50,11 @@ Route::prefix('auth')->group(function () {
 Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{slug}', [ProductController::class, 'show']);
 Route::get('catalog/filters', [CatalogController::class, 'filters']);
+
+Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
+    Route::get('/', [CartController::class, 'show']);
+    Route::post('items', [CartController::class, 'add']);
+    Route::put('items/{productId}', [CartController::class, 'update'])->whereNumber('productId');
+    Route::delete('items/{productId}', [CartController::class, 'remove'])->whereNumber('productId');
+    Route::delete('/', [CartController::class, 'clear']);
+});
