@@ -1,13 +1,14 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CatalogController;
+use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\PasswordResetController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ResendVerificationController;
 use App\Http\Controllers\Api\V1\SocialAuthController;
 use App\Http\Controllers\Api\V1\VerifyEmailController;
-use App\Http\Controllers\Api\V1\CartController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', fn () => response()->json(['status' => 'ok']));
@@ -57,4 +58,11 @@ Route::middleware('auth:sanctum')->prefix('cart')->group(function () {
     Route::put('items/{productId}', [CartController::class, 'update'])->whereNumber('productId');
     Route::delete('items/{productId}', [CartController::class, 'remove'])->whereNumber('productId');
     Route::delete('/', [CartController::class, 'clear']);
+});
+
+Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
+    Route::get('/', [OrderController::class, 'index']);
+    Route::get('{order}', [OrderController::class, 'show'])->whereNumber('order');
+    Route::post('/', [OrderController::class, 'store'])->middleware(['verified', 'throttle:10,1']);
+    Route::post('{order}/cancel', [OrderController::class, 'cancel'])->whereNumber('order');
 });

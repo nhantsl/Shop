@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Http\Requests\Cart\AddCartItemRequest;
 use App\Http\Requests\Cart\UpdateCartItemRequest;
 use App\Http\Resources\CartResource;
-use App\Services\CartService;
 use App\Models\User;
+use App\Services\CartService;
+use Illuminate\Http\Request;
 
 class CartController extends Controller
 {

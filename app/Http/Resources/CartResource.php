@@ -2,9 +2,9 @@
 
 namespace App\Http\Resources;
 
+use App\Models\CartItem;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\CartItem;
 
 class CartResource extends JsonResource
 {
