@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\BrandController as AdminBrandController;
+use App\Http\Controllers\Api\V1\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Api\V1\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Api\V1\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CartController;
@@ -72,9 +75,17 @@ Route::middleware(['auth:sanctum', 'can:access-admin'])->prefix('admin')->name('
     Route::apiResource('products', AdminProductController::class)
         ->whereNumber('product')
         ->withTrashed(['show']);
-
     Route::post('products/{product}/restore', [AdminProductController::class, 'restore'])
-        ->whereNumber('product')->withTrashed();
+        ->whereNumber('product')->withTrashed()->name('products.restore');
     Route::post('products/{product}/stock', [AdminProductController::class, 'adjustStock'])
-        ->whereNumber('product');
+        ->whereNumber('product')->name('products.stock');
+
+    Route::apiResource('categories', AdminCategoryController::class)->whereNumber('category');
+    Route::apiResource('brands', AdminBrandController::class)->whereNumber('brand');
+
+    Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [AdminOrderController::class, 'show'])
+        ->whereNumber('order')->name('orders.show');
+    Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
+        ->whereNumber('order')->name('orders.status');
 });

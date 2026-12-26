@@ -19,4 +19,14 @@ class OrderPolicy
     {
         return $this->view($user, $order);
     }
+
+    public function viewAny(User $user): bool
+    {
+        return $user->isAdmin();
+    }
+
+    public function updateStatus(User $user, Order $order): bool
+    {
+        return $user->isAdmin();
+    }
 }
