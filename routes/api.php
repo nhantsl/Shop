@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CatalogController;
@@ -65,4 +66,15 @@ Route::middleware('auth:sanctum')->prefix('orders')->group(function () {
     Route::get('{order}', [OrderController::class, 'show'])->whereNumber('order');
     Route::post('/', [OrderController::class, 'store'])->middleware(['verified', 'throttle:10,1']);
     Route::post('{order}/cancel', [OrderController::class, 'cancel'])->whereNumber('order');
+});
+
+Route::middleware(['auth:sanctum', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::apiResource('products', AdminProductController::class)
+        ->whereNumber('product')
+        ->withTrashed(['show']);
+
+    Route::post('products/{product}/restore', [AdminProductController::class, 'restore'])
+        ->whereNumber('product')->withTrashed();
+    Route::post('products/{product}/stock', [AdminProductController::class, 'adjustStock'])
+        ->whereNumber('product');
 });

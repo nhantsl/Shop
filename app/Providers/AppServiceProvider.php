@@ -7,6 +7,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -46,5 +47,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Ném lỗi khi lazy-load quan hệ trong collection (phát hiện N+1 ngay lúc dev/test)
         Model::preventLazyLoading(! app()->isProduction());
+
+        Gate::define('access-admin', fn (User $user) => $user->isAdmin());
     }
 }
