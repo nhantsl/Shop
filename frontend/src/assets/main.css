@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: oklch(85.5% 0.138 181.071);
+  --color-primary-hover: oklch(77.7% 0.152 181.912);
+  --color-primary-active: oklch(70.4% 0.14 182.503);
+  --color-primary-soft: oklch(95.3% 0.051 180.801);
+  --color-primary-strong: oklch(51.1% 0.096 186.391);
+  --color-on-primary: oklch(27.7% 0.046 192.524);
+}
+
+@layer base {
+  body {
+    @apply bg-gray-100 font-sans text-gray-900 antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-strong);
+    outline-offset: 2px;
+  }
+}
