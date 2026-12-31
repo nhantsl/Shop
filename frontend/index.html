@@ -1,10 +1,23 @@
-<!DOCTYPE html>
-<html lang="">
+<!doctype html>
+<html lang="vi">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MiniShop</title>
+    <script>
+      // Áp theme trước khi trang vẽ lần đầu để không bị nháy sáng/tối.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('minishop.theme')
+          var dark =
+            saved === 'dark' ||
+            (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

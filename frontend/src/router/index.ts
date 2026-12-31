@@ -20,6 +20,9 @@ const router = createRouter({
       meta: { requiresAdmin: true },
     },
     {
+      ...(import.meta.env.DEV
+        ? [{ path: '/_ui', name: 'ui-kit', component: () => import('@/views/dev/UiKitView.vue') }]
+        : []),
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/NotFoundView.vue'),

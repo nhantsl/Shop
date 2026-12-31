@@ -6,6 +6,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import { ApiError } from './lib/api'
 import router from './router'
+import { initTheme } from './composables/useTheme'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,4 +21,5 @@ const queryClient = new QueryClient({
   },
 })
 
+initTheme()
 createApp(App).use(createPinia()).use(router).use(VueQueryPlugin, { queryClient }).mount('#app')

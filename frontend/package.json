@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.0",
+    "@lucide/vue": "^1.97.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/vue-query": "^5.108.10",
     "pinia": "^4.1.0",

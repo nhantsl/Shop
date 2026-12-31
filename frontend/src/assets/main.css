@@ -1,24 +1,93 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/figtree';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Thương hiệu: giống nhau ở cả hai theme */
 @theme {
   --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: oklch(85.5% 0.138 181.071);
-  --color-primary-hover: oklch(77.7% 0.152 181.912);
-  --color-primary-active: oklch(70.4% 0.14 182.503);
-  --color-primary-soft: oklch(95.3% 0.051 180.801);
-  --color-primary-strong: oklch(51.1% 0.096 186.391);
-  --color-on-primary: oklch(27.7% 0.046 192.524);
+  --color-primary: oklch(85.5% 0.138 181.071); /* teal-300 */
+  --color-primary-hover: oklch(77.7% 0.152 181.912); /* teal-400 */
+  --color-primary-active: oklch(70.4% 0.14 182.503); /* teal-500 */
+  --color-on-primary: oklch(27.7% 0.046 192.524); /* teal-950: chữ trên nền primary */
+  --color-hero: oklch(27.7% 0.046 192.524); /* nền hero: teal-950 */
+}
+
+/* Giá trị theo theme */
+:root {
+  color-scheme: light;
+  --page: var(--color-gray-100);
+  --surface: var(--color-white);
+  --subtle: var(--color-gray-200); /* skeleton, hover nhẹ */
+  --fg: var(--color-gray-900);
+  --muted: var(--color-gray-600);
+  --line: var(--color-gray-200);
+  --link: var(--color-teal-700);
+  --ring: var(--color-teal-700);
+  --primary-soft: var(--color-teal-100);
+  --on-primary-soft: var(--color-teal-900);
+}
+
+.dark {
+  color-scheme: dark;
+  --page: var(--color-gray-950);
+  --surface: var(--color-gray-900);
+  --subtle: var(--color-gray-800);
+  --fg: var(--color-gray-100);
+  --muted: var(--color-gray-400);
+  --line: var(--color-gray-800);
+  --link: var(--color-teal-300);
+  --ring: var(--color-teal-300);
+  --primary-soft: color-mix(in oklab, var(--color-teal-300) 16%, transparent);
+  --on-primary-soft: var(--color-teal-200);
+}
+
+/* Đặt tên để dùng như bg-surface, text-muted, border-line, text-link... */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-ring: var(--ring);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary-soft: var(--on-primary-soft);
+
+  /* Nền ảnh sản phẩm theo danh mục: nhạt ở cả hai theme */
+  --color-cat-soda: var(--color-red-100);
+  --color-cat-milk: var(--color-sky-100);
+  --color-cat-tea: var(--color-green-100);
+  --color-cat-juice: var(--color-orange-100);
+  --color-cat-energy: var(--color-amber-100);
 }
 
 @layer base {
   body {
-    @apply bg-gray-100 font-sans text-gray-900 antialiased;
+    @apply bg-page font-sans text-fg antialiased;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary-strong);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+
+  /* Vùng nền tối cố định (hero, footer): viền focus dùng teal-300 */
+  .on-dark {
+    --ring: var(--color-teal-300);
+  }
+}
+
+/* Tôn trọng prefers-reduced-motion (vòng xoay "đang tải" vẫn giữ vì là phản hồi cần thiết) */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.animate-spin),
+  *:not(.animate-spin)::before,
+  *:not(.animate-spin)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
