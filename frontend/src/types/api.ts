@@ -39,3 +39,33 @@ export interface Tokens {
   expires_in: number
   refresh_token: string
 }
+
+export interface CatalogFilters {
+  categories: Taxonomy[]
+  brands: Taxonomy[]
+}
+
+export interface CartItem {
+  product_id: number
+  name: string
+  slug: string
+  image_url: string | null
+  unit_price: number
+  quantity: number
+  line_total: number
+  stock: number
+  available: boolean
+  issue: 'unavailable' | 'insufficient_stock' | null
+}
+
+export interface CartSummary {
+  lines: number
+  items_count: number
+  subtotal: number
+  has_issues: boolean
+}
+
+export interface Cart {
+  items: CartItem[]
+  summary: CartSummary
+}

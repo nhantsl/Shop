@@ -12,6 +12,84 @@
   --color-primary-active: oklch(70.4% 0.14 182.503); /* teal-500 */
   --color-on-primary: oklch(27.7% 0.046 192.524); /* teal-950: chữ trên nền primary */
   --color-hero: oklch(27.7% 0.046 192.524); /* nền hero: teal-950 */
+
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-fade-out: fade-out 150ms ease-in;
+  --animate-slide-in-right: slide-in-right 220ms ease-out;
+  --animate-slide-out-right: slide-out-right 180ms ease-in;
+  --animate-slide-in-left: slide-in-left 220ms ease-out;
+  --animate-slide-out-left: slide-out-left 180ms ease-in;
+  --animate-pop-in: pop-in 120ms ease-out;
+  --animate-pop-out: pop-out 100ms ease-in;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes slide-out-right {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes slide-out-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes pop-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
 }
 
 /* Giá trị theo theme */
@@ -27,6 +105,7 @@
   --ring: var(--color-teal-700);
   --primary-soft: var(--color-teal-100);
   --on-primary-soft: var(--color-teal-900);
+  --line-strong: var(--color-gray-500);
 }
 
 .dark {
@@ -41,6 +120,7 @@
   --ring: var(--color-teal-300);
   --primary-soft: color-mix(in oklab, var(--color-teal-300) 16%, transparent);
   --on-primary-soft: var(--color-teal-200);
+  --line-strong: var(--color-gray-500);
 }
 
 /* Đặt tên để dùng như bg-surface, text-muted, border-line, text-link... */
@@ -62,6 +142,7 @@
   --color-cat-tea: var(--color-green-100);
   --color-cat-juice: var(--color-orange-100);
   --color-cat-energy: var(--color-amber-100);
+  --color-line-strong: var(--line-strong);
 }
 
 @layer base {
