@@ -17,6 +17,52 @@ const tints = [
   ['Juice', 'bg-cat-juice'],
   ['Energy', 'bg-cat-energy'],
 ] as const
+
+import ProductCard from '@/components/product/ProductCard.vue'
+import type { Product } from '@/types/api'
+
+const sample = (overrides: Partial<Product>): Product => ({
+  id: 1,
+  name: 'Nước ngọt có ga hương cola',
+  slug: 'mau',
+  description: null,
+  price: 10600,
+  stock: 100,
+  in_stock: true,
+  image_url: '/images/products/1.jpg',
+  category: { id: 1, name: 'Soda', slug: 'soda' },
+  brand: { id: 1, name: 'Cocacola', slug: 'cocacola' },
+  ...overrides,
+})
+
+const cards = [
+  sample({ id: 1 }),
+  sample({
+    id: 2,
+    name: 'Sữa tươi tiệt trùng',
+    category: { id: 2, name: 'Milk', slug: 'milk' },
+    stock: 3,
+  }),
+  sample({
+    id: 3,
+    name: 'Trà xanh',
+    category: { id: 3, name: 'Tea', slug: 'tea' },
+    stock: 0,
+    in_stock: false,
+  }),
+  sample({
+    id: 4,
+    name: 'Nước ép cam nguyên chất không đường ít đá ly lớn đặc biệt',
+    category: { id: 4, name: 'Juice', slug: 'juice' },
+  }),
+  sample({
+    id: 5,
+    name: 'Nước tăng lực',
+    category: { id: 5, name: 'Energy', slug: 'energy' },
+    image_url: null,
+  }),
+  sample({ id: 6, name: 'Danh mục mới', category: { id: 6, name: 'Mới', slug: 'moi' } }),
+]
 </script>
 
 <template>
@@ -58,6 +104,13 @@ const tints = [
           {{ name }}
         </div>
       </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-semibold">ProductCard (có nút thêm nhanh)</h2>
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        <li v-for="card in cards" :key="card.id"><ProductCard :product="card" can-add /></li>
+      </ul>
     </section>
 
     <section class="space-y-3">

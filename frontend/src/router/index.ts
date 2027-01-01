@@ -20,6 +20,11 @@ const router = createRouter({
       meta: { requiresAdmin: true },
     },
     {
+      path: '/products/:slug',
+      name: 'product',
+      component: () => import('@/views/ProductView.vue'),
+    },
+    {
       ...(import.meta.env.DEV
         ? [{ path: '/_ui', name: 'ui-kit', component: () => import('@/views/dev/UiKitView.vue') }]
         : []),

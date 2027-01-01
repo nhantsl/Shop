@@ -90,6 +90,19 @@
       transform: scale(0.96);
     }
   }
+
+  --animate-hero-in: hero-in 600ms ease-out both;
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 /* Giá trị theo theme */
@@ -163,12 +176,17 @@
 
 /* Tôn trọng prefers-reduced-motion (vòng xoay "đang tải" vẫn giữ vì là phản hồi cần thiết) */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.animate-spin),
-  *:not(.animate-spin)::before,
+  *:not(.animate-spin) {
+    animation-delay: 0s !important;
+  }
+  *:not(.animate-spin)::before {
+    animation-delay: 0s !important;
+  }
   *:not(.animate-spin)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    animation-delay: 0s !important;
   }
 }
