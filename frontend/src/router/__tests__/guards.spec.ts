@@ -52,4 +52,20 @@ describe('route guards', () => {
 
     expect(router.currentRoute.value.name).toBe('admin')
   })
+
+  it('sends signed-in users away from the login page', async () => {
+    await signIn('customer')
+
+    await router.push('/login')
+
+    expect(router.currentRoute.value.name).toBe('home')
+  })
+
+  it('never bounces signed-in users to another guest-only page', async () => {
+    await signIn('customer')
+
+    await router.push('/login?redirect=/register')
+
+    expect(router.currentRoute.value.name).toBe('home')
+  })
 })

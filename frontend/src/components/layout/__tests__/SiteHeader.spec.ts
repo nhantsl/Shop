@@ -33,6 +33,7 @@ describe('SiteHeader', () => {
         { path: '/', name: 'home', component: { render: () => null } },
         { path: '/login', name: 'login', component: { render: () => null } },
         { path: '/admin', name: 'admin', component: { render: () => null } },
+        { path: '/register', name: 'register', component: { render: () => null } },
       ],
     })
     await router.push('/')

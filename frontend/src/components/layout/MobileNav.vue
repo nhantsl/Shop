@@ -73,9 +73,12 @@ const linkClass = (active: boolean) => [
           <LogOut class="size-4" /> Đăng xuất
         </BaseButton>
       </template>
-      <BaseButton v-else :as="RouterLink" :to="{ name: 'login' }" class="w-full"
-        >Đăng nhập</BaseButton
-      >
+      <div v-else class="space-y-2">
+        <BaseButton :as="RouterLink" :to="{ name: 'login' }" class="w-full">Đăng nhập</BaseButton>
+        <BaseButton :as="RouterLink" :to="{ name: 'register' }" variant="secondary" class="w-full">
+          Đăng ký
+        </BaseButton>
+      </div>
     </template>
   </BaseDrawer>
 </template>

@@ -79,10 +79,9 @@ const itemClass =
         <User class="size-5" />
       </BaseButton>
     </span>
-    <span class="hidden sm:inline-flex">
-      <BaseButton :as="RouterLink" :to="{ name: 'login' }" variant="secondary"
-        >Đăng nhập</BaseButton
-      >
+    <span class="hidden items-center gap-1 sm:inline-flex">
+      <BaseButton :as="RouterLink" :to="{ name: 'login' }" variant="ghost">Đăng nhập</BaseButton>
+      <BaseButton :as="RouterLink" :to="{ name: 'register' }">Đăng ký</BaseButton>
     </span>
   </template>
 </template>
